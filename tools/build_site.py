@@ -260,10 +260,41 @@ LESSONS = [
             "tell which situation you are in.",
         ],
         "fields": [
-            ("Goal", "TBD"),
-            ("Topics", "TBD"),
-            ("Hands-on", "TBD"),
-            ("Deliverable", "TBD"),
+            ("Goal", "participants read the vocabulary of machine learning fluently (supervised, "
+                     "unsupervised, classification, regression, clustering, reinforcement "
+                     "learning, labeling, training, inference, model, parameters, features) and "
+                     "can decide, for a given engineering problem, whether a classical model or a "
+                     "large language model is the correct choice."),
+            ("Topics", "a short history from mechanical computers to the point where the human "
+                       "stops writing the program and the machine learns it, through Turing's "
+                       "question and Samuel's 1959 definition; the three families of learning: "
+                       "supervised (classification and regression), unsupervised (clustering) and "
+                       "reinforcement learning, with game playing as the example; the stages of "
+                       "getting a model: labeling, learning, inference; features and feature "
+                       "engineering; the named classical methods at the level of intuition: linear "
+                       "and logistic regression, decision trees, k-nearest neighbours, k-means; "
+                       "gradient descent as the search for parameters; evaluation: train/test "
+                       "split, accuracy, precision and recall, the confusion matrix; why models "
+                       "fail on unseen data: overfitting, data leakage and distribution shift, "
+                       "with the husky versus wolf example; artificial neural networks: the "
+                       "biological analogy, the history from 1965 to 2015, how weights are tuned "
+                       "on training examples, a working PyTorch network for handwritten digits, "
+                       "and what image recognition and early generative models could do; the "
+                       "practical argument: when a classical model beats a large language model on "
+                       "cost, latency, determinism, data volume and explainability. Transformers "
+                       "and large language models are out of scope here and belong to Lecture 7."),
+            ("Hands-on", "using scikit-learn on a small tabular dataset (for example the Titanic "
+                         "passenger list), participants train a classifier, evaluate it on "
+                         "held-out data, deliberately overfit it and observe the failure, then "
+                         "solve the same prediction task by prompting a large language model, and "
+                         "compare the two on accuracy, cost, latency and repeatability."),
+            ("Deliverable", "a notebook containing both approaches and a short written comparison "
+                            "stating which approach the participant would choose for this problem "
+                            "and why."),
+        ],
+        "materials": [
+            ("Lecture slides", "lesson-06-slides.html"),
+            ("PyTorch MNIST example", "lesson-06-mnist.py"),
         ],
     },
     {
@@ -711,6 +742,14 @@ def build_lesson(i, L):
     fields = "\n".join(
         f"      <dt>{e(k)}</dt><dd>{field_value(v)}</dd>" for k, v in L["fields"]
     )
+    materials = L.get("materials")
+    if materials:
+        items = "\n".join(
+            f'      <li><a href="{e(href)}">{e(label)}</a></li>' for label, href in materials
+        )
+        materials_html = f"    <ul class=\"materials\">\n{items}\n    </ul>"
+    else:
+        materials_html = '    <p class="tbd">TBD</p>'
 
     prev_link = ""
     next_link = ""
@@ -766,7 +805,7 @@ def build_lesson(i, L):
 
   <section id="materials">
     <h2>Materials</h2>
-    <p class="tbd">TBD</p>
+{materials_html}
   </section>
 
   <nav class="pager">
