@@ -389,6 +389,9 @@ LESSONS = [
             ("Deliverable", "A running harness, with its source, that completes at least one task "
                             "end to end."),
         ],
+        "materials": [
+            ("Lecture slides: Under the hood, from tokens to the harness", "lesson-08-slides.html"),
+        ],
     },
     {
         "num": 9,
