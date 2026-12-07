@@ -214,11 +214,20 @@ the human stays in the loop as the point where the work is reviewed and approved
 
 Goal: TBD
 
-Topics: TBD
+Topics: The formal co-coding process: interview, spec, data model gate, the virtual team of roles,
+backlog and sprints, test-first execution, review at every sprint end. See the explanation, tutorial
+and skill under Materials.
 
 Hands-on: TBD
 
 Deliverable: TBD
+
+Materials: [Explanation: the formal process](lessons/lesson-04-formal-process.html),
+[Tutorial: the process on a small project](lessons/lesson-04-tutorial.html),
+[Skill: formal-process for Claude Code and Copilot](lessons/lesson-04-skill.html),
+[Video: The Art of co-coding #1 (Avi Salmon)](https://youtu.be/iMrC16J-LaQ),
+[Video: Avi teaches Tal, session 1 (Hebrew)](https://youtu.be/sCUKI1ceQR8),
+[FullStackBKM repository](https://github.com/avisalmon/FullStackBKM).
 
 ### Lecture 5: ESP32 hackathon
 

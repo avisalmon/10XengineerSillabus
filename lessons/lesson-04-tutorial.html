@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: The formal process, a tutorial</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="back" href="lesson-04.html">Back to Lesson 4</a>
+    <p class="kicker">Lesson 4, guide</p>
+    <h1>The formal process: a tutorial</h1>
+    <p class="sub">A complete walkthrough on a small project, from the first conversation to the first sprint review.</p>
+    <div class="meta"><span>Hands-on, about 90 minutes</span></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidenav">
+<a href="../index.html">Course home</a>
+<a href="../course-details.html" data-plain="1">Course details</a>
+<a href="../lessons/lesson-01.html"><span class="n">Lesson 1</span><span class="t">Introduction to the 10X engineer</span></a>
+<a href="../lessons/lesson-02.html"><span class="n">Lesson 2</span><span class="t">Level one, the user level</span></a>
+<a href="../lessons/lesson-03.html"><span class="n">Lesson 3</span><span class="t">Skills, APIs, MCP and project memory</span></a>
+<a href="../lessons/lesson-04.html" class="active"><span class="n">Lesson 4</span><span class="t">Formal process, specs and the virtual AI team</span></a>
+<a href="../lessons/lesson-05.html"><span class="n">Lesson 5</span><span class="t">ESP32 hackathon</span></a>
+<a href="../lessons/lesson-06.html"><span class="n">Lesson 6</span><span class="t">AI theory 1: classical AI, from statistics to the eve of the transformer</span></a>
+<a href="../lessons/lesson-07.html"><span class="n">Lesson 7</span><span class="t">AI theory 2: large language models and transformers</span></a>
+<a href="../lessons/lesson-08.html"><span class="n">Lesson 8</span><span class="t">Inside the harness: how an IDE hosts an agent</span></a>
+<a href="../lessons/lesson-09.html"><span class="n">Lesson 9</span><span class="t">The 10X engineer on the exponential slope</span></a>
+<a href="../lessons/lesson-10.html"><span class="n">Lesson 10</span><span class="t">Physical AI</span></a>
+<a href="../lessons/lesson-11.html"><span class="n">Lesson 11</span><span class="t">Personal project, definition and start of work</span></a>
+<a href="../lessons/lesson-12.html"><span class="n">Sessions 12 and 13</span><span class="t">Project presentations</span></a>
+</nav>
+<main>
+
+  <p class="guide-links">
+    <a href="lesson-04-formal-process.html">Explanation</a>
+    <a class="current" href="lesson-04-tutorial.html">Tutorial</a>
+    <a href="lesson-04-skill.html">Skill</a>
+  </p>
+
+  <section id="setup">
+    <h2>The example and the setup</h2>
+    <p>The example project is a reading list: a single-page static site where you add books you intend to read, mark them read, and see how many you finished this year. It is deliberately small. The point of the tutorial is the process, and a small project lets you run the whole process in one sitting and see every file it produces.</p>
+    <p>You need VS Code with GitHub Copilot in agent mode (or Claude Code in a terminal), git, and Node.js 20 or later for the tests. Pick a strong model; the author uses the current Claude Sonnet. Create an empty folder named <code>readinglist</code>, open it in the editor, and open the agent chat. Keep a plain text file outside the project in which you paste each prompt before sending it; it costs nothing and you will reuse the prompts on the next project.</p>
+    <p>The file layout follows <a href="https://github.com/avisalmon/FullStackBKM">FullStackBKM</a>: a per-app folder <code>docs/readinglist/</code> holding <code>spec.md</code>, <code>data_model.md</code>, <code>backlog.md</code> and <code>dashboard.md</code>, plus an instruction file at the root that the agent reads on every start. In the video this instruction file is called <code>manager.md</code>; in the BKM it is <code>CLAUDE.md</code>, mirrored as <code>.github/copilot-instructions.md</code> for Copilot. This tutorial uses the BKM names, because the agent loads them automatically.</p>
+    <p>One rule holds for every step below: read what the agent wrote before you accept it. Changes appear in the editor as green and red lines. Read them, then press keep. If a document says something you did not mean, say so in the chat and let the agent revise; do not move to the next step with a document you have not read.</p>
+  </section>
+
+  <section id="step1">
+    <h2>Step 1. The interview</h2>
+    <p>The BKM kickoff begins with an interview, not with a document. The agent asks until purpose, audience and boundaries are clear. Type:</p>
+    <p class="pre-label">Prompt</p>
+    <pre class="prompt">I want to build a small project called readinglist. Before writing anything, act as a product manager and interview me. Ask one question at a time about the purpose, the audience and the boundaries of the project, until you are confident you understand it. Do not create any files yet.</pre>
+    <p>Answer briefly and honestly. For this example the answers are: it is for me alone; I want to record books I intend to read and mark them read; I want to see how many I read this year; it must work in a browser with nothing to install and no account; it should run from GitHub Pages; there is no sharing and no mobile app. When the agent says it understands, go to step 2.</p>
+  </section>
+
+  <section id="step2">
+    <h2>Step 2. The thin spec</h2>
+    <p class="pre-label">Prompt</p>
+    <pre class="prompt">Write a thin introductory spec at docs/readinglist/spec.md: what the app is, in plain terms, in under a page. Include a short section "What this is not". Do not write the full spec yet and do not write any code.</pre>
+    <p>The result is a file of perhaps thirty lines. Read it. Typical corrections at this stage are the agent adding things you did not ask for (tags, ratings, a reading goal). Remove them in the chat: "Drop ratings and tags. Keep only title, author, status and the year finished." The thin spec is where scope is cut, and it is cheap to cut here.</p>
+    <p class="pre-label">docs/readinglist/spec.md after step 2 (abbreviated)</p>
+    <pre># Reading list
+
+## What it is
+A single-page site, for one person, to keep a list of books to read.
+Each book has a title, an author, a status (to read / read) and, once
+read, the year it was finished. The page shows the list and the count
+of books finished in the current year.
+
+## What this is not
+No accounts, no sharing, no ratings, no tags, no recommendations.
+No server: data lives in the browser.</pre>
+  </section>
+
+  <section id="step3">
+    <h2>Step 3. The data model, and the approval gate</h2>
+    <p>This is the one hard stop in the kickoff. The data model is the decision that is expensive to change later, so the BKM writes it as a standalone file and waits for approval before anything else.</p>
+    <p class="pre-label">Prompt</p>
+    <pre class="prompt">Write docs/readinglist/data_model.md as a standalone document: the main entities and their fields, the relationships in words, and a list of the questions the model must be able to answer (for example "how many books were finished in 2026?"). Add a short "Personal data" section stating what personal data is stored and where. Then stop and wait for my approval. Do not write the full spec, the backlog or any code until I approve.</pre>
+    <p>For the reading list the model is one entity, Book, with fields id, title, author, status and finishedYear, stored as a JSON array in <code>localStorage</code>. Read every line as a sentence: "a book has a title; a book has a status that is either to-read or read; a book that is read has a finished year". If a sentence is false for your product, fix it now. When it is right, type "Approved. Continue." That sentence is the gate.</p>
+  </section>
+
+  <section id="step4">
+    <h2>Step 4. The full spec through the virtual team</h2>
+    <p>The full spec is written in chapters, and this is where the roles from the video come in. Each role writes one chapter of <code>spec.md</code>, and you read each chapter before calling the next role. Send these four prompts one at a time.</p>
+    <p class="pre-label">Prompt, product manager</p>
+    <pre class="prompt">Act as the product manager. Expand docs/readinglist/spec.md with a chapter "Requirements": a numbered list of what the product must do, each requirement testable in one sentence. Keep the thin intro at the top. Do not write code.</pre>
+    <p class="pre-label">Prompt, UI/UX expert</p>
+    <pre class="prompt">Act as a UI/UX expert. Read docs/readinglist/spec.md and add a chapter "Users and journeys": one persona, the main journey from opening the page to marking a book read, and the single screen with its regions. If this adds requirements, list them at the end of the chapter under "Derived requirements".</pre>
+    <p class="pre-label">Prompt, technology lead</p>
+    <pre class="prompt">Act as the technology lead. Add a chapter "Technology" to docs/readinglist/spec.md. Constraints: static site, plain HTML, CSS and JavaScript, no framework, no build step, no backend; persistence in localStorage; hosted on GitHub Pages; logic kept in pure functions in src/list.js so it can be tested with Node's built-in test runner (node --test) without a browser. State explicitly that this chapter must be read before any implementation.</pre>
+    <p class="pre-label">Prompt, graphic designer</p>
+    <pre class="prompt">Act as a graphic designer. Add a chapter "Visual design" to docs/readinglist/spec.md: a palette of at most four colours with hex values, one typeface for text and one for headings from the system font stack, spacing rules, and the look of the two states of a book row. Keep it to half a page.</pre>
+    <p>Then consolidate and close the definition phase with two more prompts, exactly as in the video.</p>
+    <p class="pre-label">Prompt, consolidation</p>
+    <pre class="prompt">Act as the product manager again. Read the whole of docs/readinglist/spec.md. Move every derived requirement from the UX, technology and design chapters into the Requirements chapter, renumber, and remove the duplicates, so that the Requirements chapter is the single list of what must be built.</pre>
+    <p class="pre-label">Prompt, CEO</p>
+    <pre class="prompt">Act as the CEO. Read docs/readinglist/spec.md and tell me in the chat whether you are satisfied that this is worth building as specified. Then add a chapter "KPIs" with at most three measurable indicators of success for this product.</pre>
+    <p>After these six prompts <code>spec.md</code> has the shape: What it is, What this is not, Requirements, Users and journeys, Technology, Visual design, KPIs. It is typically three to four pages. Read it once end to end. This is the last point at which changing your mind is free.</p>
+  </section>
+
+  <section id="step5">
+    <h2>Step 5. The backlog</h2>
+    <p class="pre-label">Prompt</p>
+    <pre class="prompt">Act as the project manager. Read docs/readinglist/spec.md and write docs/readinglist/backlog.md. Group the requirements into features, and the features into sprints of about four features each, ordered so that every sprint ends with something I can open in a browser and try. Each feature is one table row with an id, a one-line description, the requirement numbers it covers, and a status. Use exactly these status words: IDEA, TODO, WIP, DONE, DROPPED. Everything starts as TODO. Add a line at the top saying that status is updated in the same commit as the code that changes it.</pre>
+    <p class="pre-label">docs/readinglist/backlog.md after step 5 (abbreviated)</p>
+    <pre># Reading list backlog
+
+Status is updated in the same commit as the code that changes it.
+Status words: IDEA, TODO, WIP, DONE, DROPPED.
+
+## Sprint 1: a list that persists
+
+| Id  | Feature                                   | Reqs   | Status |
+|-----|-------------------------------------------|--------|--------|
+| F1  | Page skeleton with header and empty list  | R1, R9 | TODO   |
+| F2  | Add a book (title and author required)    | R2, R3 | TODO   |
+| F3  | List is saved to and loaded from storage  | R4     | TODO   |
+| F4  | Mark a book read; record the year         | R5     | TODO   |
+
+## Sprint 2: the count and the finish
+...</pre>
+    <p>Check the order. If sprint 1 does not end in something you can click, say so. Two sprints are enough for this project.</p>
+  </section>
+
+  <section id="step6">
+    <h2>Step 6. The working procedure</h2>
+    <p>Now the agent writes the file it will obey from here on. In the video this is <code>manager.md</code>, "the only file I will work with". Here it goes into the root instruction file so the agent reads it without being told.</p>
+    <p class="pre-label">Prompt</p>
+    <pre class="prompt">Act as the project manager. Write CLAUDE.md at the project root, and an identical copy at .github/copilot-instructions.md, describing the working procedure for every feature. The procedure is:
+1. Read docs/readinglist/spec.md in full, then the Technology chapter again.
+2. Read the next TODO feature in docs/readinglist/backlog.md and make sure it is understood. Set it to WIP.
+3. Plan a test for it. Write the test in tests/ using node --test. Write the refusal cases first (bad input, empty input, duplicates), then the success case.
+4. Run the tests and confirm the new test fails.
+5. Implement the feature. Run the tests and confirm all pass.
+6. Set the feature to DONE in the backlog, in the same commit as the code.
+7. Continue to the next feature without asking, until the sprint is finished.
+8. At the end of the sprint: stop. Rewrite docs/readinglist/dashboard.md as one short status page. Commit. Tell me what to open in the browser and what to look at. Ask permission before starting the next sprint.
+Also state: never push without my go-ahead; report status truthfully; if the spec and the code disagree, stop and ask.</pre>
+    <p>Read the file. This is the contract. If you want a different rhythm, for example a check-in after every feature rather than every sprint, change it here, not in the chat later.</p>
+  </section>
+
+  <section id="step7">
+    <h2>Step 7. Version control</h2>
+    <p class="pre-label">Prompt</p>
+    <pre class="prompt">Make this folder a git repository with a .gitignore suitable for a Node project, and make an initial commit containing the docs and the instruction files.</pre>
+    <p>Confirm with <code>git log --oneline</code> in the terminal. From here, every sprint ends in a commit, and <code>git diff</code> and <code>git checkout</code> are your second line of control after the diff review.</p>
+  </section>
+
+  <section id="step8">
+    <h2>Step 8. The first sprint</h2>
+    <p class="pre-label">Prompt</p>
+    <pre class="prompt">Let's start according to the instructions. What should we do now?</pre>
+    <p>The agent should answer by naming F1, setting it to WIP, and proposing a test. Approve. From this point you watch rather than type. For each feature you will see the same sequence in the chat: a test file appears under <code>tests/</code>, the test run shows a failure, <code>src/list.js</code> and <code>index.html</code> change, the test run shows a pass, and the backlog row flips to DONE. If the agent asks permission between features, point it back at the instruction file; the procedure says not to ask inside a sprint.</p>
+    <p class="pre-label">tests/list.test.js after F2 (abbreviated)</p>
+    <pre>import { test } from "node:test";
+import assert from "node:assert/strict";
+import { addBook } from "../src/list.js";
+
+test("refuses a book with an empty title", () =&gt; {
+  assert.throws(() =&gt; addBook([], { title: "", author: "A" }));
+});
+
+test("refuses a duplicate title and author", () =&gt; {
+  const list = addBook([], { title: "Dune", author: "Herbert" });
+  assert.throws(() =&gt; addBook(list, { title: "Dune", author: "Herbert" }));
+});
+
+test("adds a book as to-read", () =&gt; {
+  const list = addBook([], { title: "Dune", author: "Herbert" });
+  assert.equal(list.length, 1);
+  assert.equal(list[0].status, "to-read");
+});</pre>
+    <p>The sprint ends when the agent stops, writes <code>dashboard.md</code>, commits, and tells you what to open. Open <code>index.html</code> in a browser, add two books, reload the page, and confirm they are still there. That reload is the manual check the agent suggested; do it.</p>
+  </section>
+
+  <section id="step9">
+    <h2>Step 9. Review, acceptance and the next sprint</h2>
+    <p>You are now the customer at the sprint demonstration. Three things can happen. Everything is as specified: say "Sprint 1 accepted. Start sprint 2." Something is wrong against the spec: name the requirement number, and the agent fixes it inside the sprint before you accept. You changed your mind: say what you now want, and ask the project manager role to update the spec and the backlog before sprint 2 starts. The last case is the normal one, and it is why the process stops at every sprint boundary instead of running to the end.</p>
+    <p class="pre-label">docs/readinglist/dashboard.md after sprint 1</p>
+    <pre># Reading list: status
+
+Sprint 1 done, 4 of 4 features, 9 tests passing.
+Open index.html. Try: add a book, reload, mark it read.
+Next: sprint 2 (count for the current year, delete, empty state).
+Open questions: none.</pre>
+    <p>Run sprint 2 the same way. When it is accepted, ask the agent to publish on GitHub Pages (the agent will need your go-ahead to push, as the instruction file says), and the project is live.</p>
+  </section>
+
+  <section id="result">
+    <h2>What you have at the end</h2>
+    <pre>readinglist/
+  CLAUDE.md
+  .github/copilot-instructions.md
+  docs/readinglist/
+    spec.md
+    data_model.md
+    backlog.md
+    dashboard.md
+  src/list.js
+  index.html
+  style.css
+  tests/list.test.js
+  .gitignore
+  .git/</pre>
+    <p>Every decision is in a file, every feature has a test that failed before it was built, and the history has one commit per sprint. A new conversation tomorrow can start with "Read CLAUDE.md and the docs, then tell me where we are", and will get the right answer. That is the whole purpose of the process. The <a href="lesson-04-skill.html">skill</a> packages steps 1 to 7 so that you do not have to type the prompts next time.</p>
+  </section>
+
+  <nav class="pager">
+    <a class="prev" href="lesson-04-formal-process.html">Previous: Explanation</a>
+    <a class="next" href="lesson-04-skill.html">Next: Skill</a>
+  </nav>
+
+</main>
+</div>
+
+<footer>AI 10X Engineer, Technion, academic year 2027. Draft under construction.</footer>
+
+</body>
+</html>

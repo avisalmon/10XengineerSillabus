@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: The formal process, an explanation</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="back" href="lesson-04.html">Back to Lesson 4</a>
+    <p class="kicker">Lesson 4, guide</p>
+    <h1>The formal process: an explanation</h1>
+    <p class="sub">What the process is, why it exists, the stages and artifacts, and the roles in the virtual AI team.</p>
+    <div class="meta"><span>Reading, about 25 minutes</span></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidenav">
+<a href="../index.html">Course home</a>
+<a href="../course-details.html" data-plain="1">Course details</a>
+<a href="../lessons/lesson-01.html"><span class="n">Lesson 1</span><span class="t">Introduction to the 10X engineer</span></a>
+<a href="../lessons/lesson-02.html"><span class="n">Lesson 2</span><span class="t">Level one, the user level</span></a>
+<a href="../lessons/lesson-03.html"><span class="n">Lesson 3</span><span class="t">Skills, APIs, MCP and project memory</span></a>
+<a href="../lessons/lesson-04.html" class="active"><span class="n">Lesson 4</span><span class="t">Formal process, specs and the virtual AI team</span></a>
+<a href="../lessons/lesson-05.html"><span class="n">Lesson 5</span><span class="t">ESP32 hackathon</span></a>
+<a href="../lessons/lesson-06.html"><span class="n">Lesson 6</span><span class="t">AI theory 1: classical AI, from statistics to the eve of the transformer</span></a>
+<a href="../lessons/lesson-07.html"><span class="n">Lesson 7</span><span class="t">AI theory 2: large language models and transformers</span></a>
+<a href="../lessons/lesson-08.html"><span class="n">Lesson 8</span><span class="t">Inside the harness: how an IDE hosts an agent</span></a>
+<a href="../lessons/lesson-09.html"><span class="n">Lesson 9</span><span class="t">The 10X engineer on the exponential slope</span></a>
+<a href="../lessons/lesson-10.html"><span class="n">Lesson 10</span><span class="t">Physical AI</span></a>
+<a href="../lessons/lesson-11.html"><span class="n">Lesson 11</span><span class="t">Personal project, definition and start of work</span></a>
+<a href="../lessons/lesson-12.html"><span class="n">Sessions 12 and 13</span><span class="t">Project presentations</span></a>
+</nav>
+<main>
+
+  <p class="guide-links">
+    <a class="current" href="lesson-04-formal-process.html">Explanation</a>
+    <a href="lesson-04-tutorial.html">Tutorial</a>
+    <a href="lesson-04-skill.html">Skill</a>
+  </p>
+
+  <section id="what">
+    <h2>What the formal process is</h2>
+    <p>The formal process is a way of building a software project with an AI coding agent in which the project is defined in documents before any code is written, and the agent then works from those documents rather than from the chat. The course author calls this way of working co-coding, to set it apart from vibe coding. In vibe coding the human types wishes and accepts whatever comes back. In co-coding the human takes the role of program manager: the person who decides what the product is, who approves the plan, who reviews each change and who says when a piece of work is done. The agent does the typing.</p>
+    <p>Two sources describe the method. The first is a recorded working session in which the author builds a project with a colleague from an empty folder, assigning roles to the agent one at a time and reviewing what each role writes (<a href="https://youtu.be/iMrC16J-LaQ">The Art of co-coding #1</a>, 38 minutes). The second is a longer beginner session that establishes the habits the method depends on: working in VS Code with Copilot in agent mode, reading the green and red diff before accepting a change, and keeping the project in git (<a href="https://youtu.be/sCUKI1ceQR8">Avi teaches Tal, session 1</a>, 56 minutes, Hebrew). The written form of the method is the <a href="https://github.com/avisalmon/FullStackBKM">FullStackBKM</a> repository, a public "best known method" repo where the same process is encoded as instruction files and skills that an agent loads directly.</p>
+  </section>
+
+  <section id="why">
+    <h2>Why it exists: the failure modes of unstructured work</h2>
+    <p>A small task fits in one prompt. A project does not. When a project is run as a long chat, several things go wrong in a predictable order. The agent loses the overall intent after a few turns, because the intent only ever existed in conversation. Each new request is interpreted locally, so the code drifts into a set of patches that no one planned. Features that worked last week break silently, because nothing re-runs the earlier checks. The human cannot say what the system is supposed to do, so review degenerates into "it looks fine". And when the conversation is closed or the context window fills, the project's memory is gone.</p>
+    <p>Software engineering already solved most of this for human teams, with requirements documents, design documents, backlogs, sprints, test-driven development and version control. The author's observation in the first video is that human teams know these practices and still skip them under pressure, whereas an agent follows a written process with complete consistency, and will keep following it on the hundredth feature exactly as on the first. The formal process therefore moves the discipline out of the human's head and into files the agent reads every time it starts work.</p>
+    <p>The author frames two control mechanisms that make this safe (<a href="https://youtu.be/iMrC16J-LaQ?t=1962">video 1, 32:42</a>). The first is the diff review in the editor: every change the agent proposes appears as green and red lines, and nothing is final until the human presses keep. The second is git: the folder is a repository from the start, the agent commits after every sprint, and any bad step can be reverted. Between these two, the human can let the agent run autonomously inside a sprint without losing control of the project.</p>
+  </section>
+
+  <section id="stages">
+    <h2>The stages</h2>
+    <p>The process has three phases: a definition phase in which the virtual team writes the documents, a planning phase in which the work is broken into sprints, and an execution phase in which the agent implements the backlog one feature at a time under a fixed procedure. The author runs all of it inside one project folder with a <code>docs/</code> subfolder, and the whole definition phase in the video takes about twenty minutes.</p>
+
+    <h3>Phase 1: definition, one role at a time</h3>
+    <p>The human opens the agent and asks it to act as a specific professional, write a specific markdown file, and stop. Each role gets its own prompt and its own document, and the human reads each document before moving on. In the first video the roles appear in this order.</p>
+    <ol>
+      <li>Product manager. Writes <code>docs/prd.md</code>, the Product Requirements Document: what the product is, who it is for, what it must do. The human reads the whole file and corrects it, in the editor or by telling the agent what to change (<a href="https://youtu.be/iMrC16J-LaQ?t=343">05:43</a>).</li>
+      <li>UI/UX expert. Reads the PRD and writes <code>docs/uix.md</code>: personas, the user journey, screens and flows (<a href="https://youtu.be/iMrC16J-LaQ?t=619">10:19</a>).</li>
+      <li>Technology lead. Writes <code>docs/technology.md</code>: the stack and its constraints. In the video the decision is a static site in plain HTML, CSS and JavaScript with no backend and browser storage for persistence, so that it can be hosted on GitHub Pages at no cost. The document is to be read before any development (<a href="https://youtu.be/iMrC16J-LaQ?t=767">12:47</a>).</li>
+      <li>Graphic designer. Writes <code>docs/graphic.md</code>: palette, typography, visual tone (<a href="https://youtu.be/iMrC16J-LaQ?t=861">14:21</a>). The author notes that other projects add roles here, for example a security or privacy officer; the set of roles is chosen per project.</li>
+      <li>Consolidation. The product manager is asked again to update the PRD with the requirements that the UX, technology and graphics documents introduced, so the PRD remains the single authority (<a href="https://youtu.be/iMrC16J-LaQ?t=1001">16:41</a>).</li>
+      <li>CEO review. The agent acts as the CEO, reads the PRD, states whether it is satisfied, and defines the KPIs by which the product will be judged. The KPIs are added to the PRD (<a href="https://youtu.be/iMrC16J-LaQ?t=1068">17:48</a>).</li>
+    </ol>
+
+    <h3>Phase 2: planning</h3>
+    <ol start="7">
+      <li>Project manager, backlog. The agent reads the PRD and the technology document and writes <code>docs/backlog.md</code>: features grouped into sprints, each feature with a status. The author explains the agile vocabulary here: a sprint is a short fixed period that ends with a demonstration to the customer; the backlog is revised after every sprint; and in this setting the human is the customer (<a href="https://youtu.be/iMrC16J-LaQ?t=1344">22:24</a> and <a href="https://youtu.be/iMrC16J-LaQ?t=1416">23:36</a>).</li>
+      <li>Project manager, the working procedure. The agent writes <code>docs/manager.md</code>, which the author describes as "the only file I will work with from now on". It states the procedure the agent must follow for every feature and every sprint, given in full in the next section (<a href="https://youtu.be/iMrC16J-LaQ?t=1634">27:14</a>).</li>
+      <li>Version control. The agent makes the folder a git repository with a sensible <code>.gitignore</code> and an initial commit (<a href="https://youtu.be/iMrC16J-LaQ?t=1962">32:42</a>).</li>
+    </ol>
+
+    <h3>Phase 3: execution</h3>
+    <ol start="10">
+      <li>Start. The human types "Let's start according to the manager. What should we do now?" and approves the first proposed action. From here the agent works through the sprint without asking, following <code>manager.md</code>, and stops at the end of the sprint for review (<a href="https://youtu.be/iMrC16J-LaQ?t=2091">34:51</a>).</li>
+    </ol>
+  </section>
+
+  <section id="procedure">
+    <h2>The working procedure in manager.md</h2>
+    <p>This is the part of the method that most distinguishes it from a loose chat. The procedure the author dictates to the agent, in the author's order, is:</p>
+    <ol>
+      <li>Read the PRD in full.</li>
+      <li>Read the technology document.</li>
+      <li>Read the next feature in the backlog and make sure it is understood.</li>
+      <li>Plan a test for that feature.</li>
+      <li>Write the test. Run it and see it fail, which is the red state.</li>
+      <li>Implement the feature. Run the test and see it pass, the green state.</li>
+      <li>Mark the feature as passed in the backlog and add the test to the regression suite.</li>
+      <li>Continue to the next feature without asking permission, until the sprint is finished.</li>
+      <li>At the end of the sprint, stop. Update the program dashboard, a single short status page. Commit. Call the human for review and suggest what to observe manually.</li>
+      <li>Ask permission to begin the next sprint. The human may change the plan at this point; that is the agile part.</li>
+    </ol>
+    <p>Steps 4 to 7 are test-driven development as it is normally taught (<a href="https://youtu.be/iMrC16J-LaQ?t=1724">28:44</a>). The author's point is not that TDD is new but that the agent will actually do it, feature after feature, which is what makes the regression suite real. Step 8 is what gives the agent autonomy inside the sprint; steps 9 and 10 are what give the human control between sprints.</p>
+  </section>
+
+  <section id="artifacts">
+    <h2>The artifacts</h2>
+    <p>Every stage leaves a file, and the files are the project's memory. A new conversation, a new agent, or a new human can pick up the project from the folder alone.</p>
+    <table class="wide">
+      <thead><tr><th>File</th><th>Written by</th><th>Role in the process</th></tr></thead>
+      <tbody>
+        <tr><td><code>docs/prd.md</code></td><td>Product manager, then CEO</td><td>The single authority on what the product is. Updated during consolidation; carries the KPIs.</td></tr>
+        <tr><td><code>docs/uix.md</code></td><td>UI/UX expert</td><td>Personas, journeys, screens. Feeds requirements back into the PRD.</td></tr>
+        <tr><td><code>docs/technology.md</code></td><td>Technology lead</td><td>Stack and constraints. Read before any implementation.</td></tr>
+        <tr><td><code>docs/graphic.md</code></td><td>Graphic designer</td><td>Visual language. Read before any UI work.</td></tr>
+        <tr><td><code>docs/backlog.md</code></td><td>Project manager</td><td>Features in sprints with a status per feature. The agent updates it as features pass.</td></tr>
+        <tr><td><code>docs/manager.md</code></td><td>Project manager</td><td>The working procedure. The file the human points the agent at from then on.</td></tr>
+        <tr><td><code>docs/dashboard.md</code></td><td>Agent, each sprint</td><td>One short page of status for the human, rewritten at every sprint end.</td></tr>
+        <tr><td><code>tests/</code></td><td>Agent, per feature</td><td>The regression suite. Each feature adds a test that failed before it was built.</td></tr>
+        <tr><td><code>.git</code></td><td>Agent, at setup</td><td>A commit per sprint. The second control mechanism after the diff review.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="roles">
+    <h2>The virtual AI team</h2>
+    <p>No separate agents are running. The virtual team is the same model addressed in different roles, with the role named at the top of each prompt and the output constrained to one document. The point of the roles is that each one brings a different checklist. A product manager asks who the user is; a technology lead asks where it will be hosted; a CEO asks how success will be measured. Asked as one undifferentiated "build me an app", the model answers none of these well. Asked in sequence, it answers each of them in a page, and the human reviews a page at a time.</p>
+    <p>The human's own role is fixed: program manager and customer. The human writes none of the documents, but reads all of them, decides what to keep, and sits at the sprint boundary. In the second video the author spends most of an hour on exactly this habit at the beginner level: read the diff, understand what changed, press keep or undo, and ask the agent to explain anything you do not understand before accepting it. That reading discipline is what the whole formal process scales up.</p>
+  </section>
+
+  <section id="bkm">
+    <h2>How the process appears in FullStackBKM</h2>
+    <p>The <a href="https://github.com/avisalmon/FullStackBKM">FullStackBKM</a> repository is the author's maintained written form of the method, intended to be cloned and read by an agent. The entry point is <code>CLAUDE.md</code> (mirrored for Copilot under <code>.github/</code>), which tells the agent what the repo is and routes it to a set of skills in <code>.claude/skills/</code>. Three parts of the repo correspond to the three phases above.</p>
+    <p>The <code>building-an-app</code> skill is the definition and planning phase. It instructs the agent to interview the owner first rather than assume, to write a thin introductory spec at <code>docs/&lt;app&gt;/spec.md</code>, to write a standalone <code>data_model.md</code> and stop for approval before going further (an explicit gate, because the data model is the decision that is costly to change later), then to expand the spec chapter by chapter, and only then to write <code>docs/&lt;app&gt;/backlog.md</code> organised into sprints. The repository's top-level <code>docs/spec.md</code> holds the whole-system view in four sections: what it is, architecture, the table of apps, and a decisions log. The video's <code>prd.md</code>, <code>uix.md</code>, <code>technology.md</code> and <code>graphic.md</code> appear in the BKM as chapters of the per-app spec and as sections of the system spec, with the same content and the same review-before-proceed rhythm.</p>
+    <p>The backlog convention is more precise in the BKM than in the video. Every item carries one of five status words, IDEA, TODO, WIP, DONE or DROPPED, and the status is updated in the same commit as the code that changes it, so the backlog can never be stale relative to the tree. Work is test-first, with the skill asking for the refusal cases (what the feature must reject) to be written before the success cases. The video's <code>manager.md</code> corresponds to the execution rules in the skill and in <code>CLAUDE.md</code>: orient first by reading the spec and backlog, do one phase at a time, never push without the owner's go-ahead, and report status truthfully.</p>
+    <p>The BKM then goes one step further than the video. The <code>release-train</code> skill describes how several agent sessions work on the same repository in parallel, with one designated publisher, a shared board, and a nightly test suite, which is the virtual team made literal. The repo also keeps a <code>docs/building_an_app.md</code> and a <code>docs/lessons_log.md</code> into which post-mortems are written, so the method itself is revised after each project. The <a href="lesson-04-skill.html">skill</a> provided with this lesson is adapted from the BKM's <code>building-an-app</code> skill, and the <a href="lesson-04-tutorial.html">tutorial</a> walks through one small project with the BKM's file layout.</p>
+  </section>
+
+  <section id="videos">
+    <h2>The source videos</h2>
+    <h3>The Art of co-coding #1</h3>
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/iMrC16J-LaQ" title="Avi Tech Tal - The Art of co-coding #1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="video-note">Avi Salmon, December 2025, 37:40. <a href="https://youtu.be/iMrC16J-LaQ">Open on YouTube</a>.</p>
+    <p class="timestamps">
+      <a href="https://youtu.be/iMrC16J-LaQ?t=343">05:43 PRD</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=619">10:19 UI/UX</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=767">12:47 technology</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=861">14:21 graphics</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=1001">16:41 consolidation</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=1068">17:48 CEO and KPIs</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=1344">22:24 backlog</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=1634">27:14 manager.md</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=1724">28:44 TDD</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=1962">32:42 git</a> &middot;
+      <a href="https://youtu.be/iMrC16J-LaQ?t=2091">34:51 start</a>
+    </p>
+
+    <h3>Avi teaches Tal, session 1</h3>
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/sCUKI1ceQR8" title="Avi teaches Tal, session 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="video-note">Avi Salmon, December 2025, 55:58, in Hebrew. <a href="https://youtu.be/sCUKI1ceQR8">Open on YouTube</a>. A beginner session: what a static site is, VS Code and Copilot setup, agent mode, the diff review habit, git and GitHub Pages.</p>
+  </section>
+
+  <nav class="pager">
+    <a class="prev" href="lesson-04.html">Back: Lesson 4</a>
+    <a class="next" href="lesson-04-tutorial.html">Next: Tutorial</a>
+  </nav>
+
+</main>
+</div>
+
+<footer>AI 10X Engineer, Technion, academic year 2027. Draft under construction.</footer>
+
+</body>
+</html>

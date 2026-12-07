@@ -476,6 +476,75 @@ tr.total td {
 }
 td:last-child, th:last-child { width: 1%; white-space: nowrap; }
 
+/* ---------- guide pages (lesson 4 formal process) ---------- */
+
+main h3 {
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 34px 0 10px;
+}
+main ol { padding-left: 1.4em; }
+main ol li, main ul li { margin-bottom: 8px; }
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 40px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+.guide-links a {
+  color: var(--accent-mid);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 6px 12px;
+  background: var(--panel);
+}
+.guide-links a:hover { color: var(--accent); border-color: var(--accent-mid); }
+.guide-links a.current { background: var(--accent-soft); color: var(--accent); }
+code {
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.86em;
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+pre {
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  margin: 0 0 22px;
+  max-width: 74ch;
+  white-space: pre-wrap;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+pre.prompt { background: #fbf8f1; font-family: var(--serif); font-size: 0.95rem; line-height: 1.55; }
+.pre-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+table.wide td:last-child, table.wide th:last-child { width: auto; white-space: normal; }
+.timestamps {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.timestamps a { color: var(--accent-mid); text-decoration: none; }
+.timestamps a:hover { text-decoration: underline; }
+
 /* ---------- pager ---------- */
 
 .pager {

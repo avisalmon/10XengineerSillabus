@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: The formal process skill</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="back" href="lesson-04.html">Back to Lesson 4</a>
+    <p class="kicker">Lesson 4, guide</p>
+    <h1>The formal process: a skill</h1>
+    <p class="sub">A reusable skill that an agent loads to run the process on any project, and how to install it.</p>
+    <div class="meta"><span>Reading, about 5 minutes</span></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidenav">
+<a href="../index.html">Course home</a>
+<a href="../course-details.html" data-plain="1">Course details</a>
+<a href="../lessons/lesson-01.html"><span class="n">Lesson 1</span><span class="t">Introduction to the 10X engineer</span></a>
+<a href="../lessons/lesson-02.html"><span class="n">Lesson 2</span><span class="t">Level one, the user level</span></a>
+<a href="../lessons/lesson-03.html"><span class="n">Lesson 3</span><span class="t">Skills, APIs, MCP and project memory</span></a>
+<a href="../lessons/lesson-04.html" class="active"><span class="n">Lesson 4</span><span class="t">Formal process, specs and the virtual AI team</span></a>
+<a href="../lessons/lesson-05.html"><span class="n">Lesson 5</span><span class="t">ESP32 hackathon</span></a>
+<a href="../lessons/lesson-06.html"><span class="n">Lesson 6</span><span class="t">AI theory 1: classical AI, from statistics to the eve of the transformer</span></a>
+<a href="../lessons/lesson-07.html"><span class="n">Lesson 7</span><span class="t">AI theory 2: large language models and transformers</span></a>
+<a href="../lessons/lesson-08.html"><span class="n">Lesson 8</span><span class="t">Inside the harness: how an IDE hosts an agent</span></a>
+<a href="../lessons/lesson-09.html"><span class="n">Lesson 9</span><span class="t">The 10X engineer on the exponential slope</span></a>
+<a href="../lessons/lesson-10.html"><span class="n">Lesson 10</span><span class="t">Physical AI</span></a>
+<a href="../lessons/lesson-11.html"><span class="n">Lesson 11</span><span class="t">Personal project, definition and start of work</span></a>
+<a href="../lessons/lesson-12.html"><span class="n">Sessions 12 and 13</span><span class="t">Project presentations</span></a>
+</nav>
+<main>
+
+  <p class="guide-links">
+    <a href="lesson-04-formal-process.html">Explanation</a>
+    <a href="lesson-04-tutorial.html">Tutorial</a>
+    <a class="current" href="lesson-04-skill.html">Skill</a>
+  </p>
+
+  <section id="what">
+    <h2>What the skill is</h2>
+    <p>A skill, as introduced in Lesson 3, is a folder containing a <code>SKILL.md</code> file: YAML front matter with a name and a description that includes trigger phrases, followed by instructions in markdown. The agent reads the description at startup and loads the full file when a request matches. The skill for this lesson, named <code>formal-process</code>, contains the kickoff sequence and the working procedure from the <a href="lesson-04-formal-process.html">explanation</a> in a form the agent can execute directly, so that the prompts typed by hand in the <a href="lesson-04-tutorial.html">tutorial</a> are no longer needed.</p>
+    <p>It is adapted from the <code>building-an-app</code> skill in <a href="https://github.com/avisalmon/FullStackBKM/blob/main/.claude/skills/building-an-app/SKILL.md">FullStackBKM</a>. The BKM skill is written for one specific Django site and assumes that site's layout, its rule that every app exposes a REST API, and its privacy tooling. The course version keeps what is general: the interview, the thin spec, the data model gate, the chaptered spec written by roles, the backlog with its five status words updated in the same commit, test-first with refusals first, the sprint stop, and the standing rules on pushing and on honest status. It removes what only makes sense inside that repository. If you are working inside FullStackBKM itself, use its own skill.</p>
+    <p>The file is at <a href="https://github.com/avisalmon/10XengineerSillabus/blob/main/lessons/lesson-04-skill/SKILL.md">lessons/lesson-04-skill/SKILL.md</a> in the course repository; the raw file is at <a href="https://raw.githubusercontent.com/avisalmon/10XengineerSillabus/main/lessons/lesson-04-skill/SKILL.md">raw.githubusercontent.com</a>.</p>
+  </section>
+
+  <section id="install">
+    <h2>How to install it</h2>
+    <p>The folder name is the skill name. Copy the whole <code>lesson-04-skill</code> folder into your project and rename it <code>formal-process</code>, placing it where your agent looks for skills.</p>
+    <table class="wide">
+      <thead><tr><th>Agent</th><th>Project location</th><th>Personal location (all projects)</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code</td><td><code>.claude/skills/formal-process/SKILL.md</code></td><td><code>~/.claude/skills/formal-process/SKILL.md</code></td></tr>
+        <tr><td>GitHub Copilot (VS Code, CLI)</td><td><code>.github/skills/formal-process/SKILL.md</code></td><td><code>~/.copilot/skills/formal-process/SKILL.md</code></td></tr>
+      </tbody>
+    </table>
+    <p>From a terminal in the project root, on Windows PowerShell:</p>
+    <pre>New-Item -ItemType Directory -Force .claude\skills\formal-process, .github\skills\formal-process | Out-Null
+$u = "https://raw.githubusercontent.com/avisalmon/10XengineerSillabus/main/lessons/lesson-04-skill/SKILL.md"
+Invoke-WebRequest $u -OutFile .claude\skills\formal-process\SKILL.md
+Copy-Item .claude\skills\formal-process\SKILL.md .github\skills\formal-process\SKILL.md</pre>
+    <p>On macOS or Linux:</p>
+    <pre>mkdir -p .claude/skills/formal-process .github/skills/formal-process
+curl -sSL -o .claude/skills/formal-process/SKILL.md \
+  https://raw.githubusercontent.com/avisalmon/10XengineerSillabus/main/lessons/lesson-04-skill/SKILL.md
+cp .claude/skills/formal-process/SKILL.md .github/skills/formal-process/SKILL.md</pre>
+    <p>Keeping both copies is what FullStackBKM does, with a small script that mirrors <code>.claude/skills/</code> to <code>.github/skills/</code>. Restart the agent after copying so it re-reads the skill list.</p>
+  </section>
+
+  <section id="use">
+    <h2>How to use it</h2>
+    <p>Open the agent in an empty project folder and type one of the trigger phrases, for example "Let's start this project with the formal process." The agent will begin the interview and continue one step at a time. It will stop after the data model and wait for the word "approved"; it will stop again after setup and wait for "start according to the instructions"; and it will stop at the end of every sprint. On an existing project that already has a <code>docs/</code> folder, the skill reads the spec and backlog first and asks which step to resume rather than starting over.</p>
+    <p>To check that the skill is loaded, ask the agent "which skills do you have?" and look for <code>formal-process</code> in the answer. If it is missing, check the folder name and that the file is named exactly <code>SKILL.md</code>.</p>
+  </section>
+
+  <nav class="pager">
+    <a class="prev" href="lesson-04-tutorial.html">Previous: Tutorial</a>
+    <a class="next" href="lesson-04.html">Back: Lesson 4</a>
+  </nav>
+
+</main>
+</div>
+
+<footer>AI 10X Engineer, Technion, academic year 2027. Draft under construction.</footer>
+
+</body>
+</html>
