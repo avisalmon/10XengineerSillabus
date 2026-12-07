@@ -7,6 +7,7 @@ Prose is kept identical to SYLLABUS.md. Edit content here and in SYLLABUS.md tog
 """
 
 import os
+import re
 import html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -157,6 +158,24 @@ LESSONS = [
             "the project and lives in files and repositories under our control, and memory that "
             "belongs to the AI system and is managed for us, and we discuss when each is "
             "appropriate and what each one costs.",
+            "In this course a packaged skill takes a concrete form: the BKM, short for Best Known "
+            "Method. A BKM is a GitHub repository that teaches one thing from start to finish with "
+            "an AI assistant beside the learner. The catalogue is at "
+            "[babook.co.il/bkm](https://babook.co.il/bkm/) and currently includes a full-stack "
+            "Django site deployed on Render, the ESP32 Single Button kit, the Terasic DE10-Lite "
+            "FPGA, Fusion360 3D design, and the restoration of scanned 8mm film. The ESP32 kit BKM "
+            "is the one participants use to bring their boards up ahead of the hackathon in "
+            "Lecture 5.",
+            "Working with a BKM takes four steps. First, install the tools: Git, VS Code, and an AI "
+            "assistant inside it, Claude Code or GitHub Copilot. Second, clone the BKM repository "
+            "to your computer with git clone. Third, open the folder in VS Code and start the AI "
+            "chat. Fourth, ask the assistant what to do now, with a plain question such as \"Hi, "
+            "what do I do now?\", and then follow its guidance. The learner does not read the "
+            "repository as documentation. The AI reads it, and the repository's own instruction "
+            "files, a CLAUDE.md or copilot-instructions.md together with its skills folder, carry "
+            "the knowledge the assistant needs to mentor the learner through the material. This is "
+            "project memory in its most portable form, and it is the same mechanism the lecture "
+            "examines in the rest of the session.",
             "The practice for this lecture is to build a working application on top of free APIs.",
         ],
         "fields": [
@@ -496,6 +515,24 @@ def e(text):
     return html.escape(text, quote=False)
 
 
+LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def prose(text):
+    """Escape a paragraph, rendering markdown links [label](url) as anchors."""
+    out = []
+    pos = 0
+    for m in LINK_RE.finditer(text):
+        out.append(e(text[pos:m.start()]))
+        out.append(
+            f'<a href="{html.escape(m.group(2))}" target="_blank" rel="noopener">'
+            f"{e(m.group(1))}</a>"
+        )
+        pos = m.end()
+    out.append(e(text[pos:]))
+    return "".join(out)
+
+
 def field_value(value):
     if value == "TBD":
         return '<span class="tbd">TBD</span>'
@@ -738,7 +775,7 @@ def build_details():
 
 def build_lesson(i, L):
     label = L.get("label", f"Lesson {L['num']}")
-    body_html = "\n    ".join(f"<p>{e(p)}</p>" for p in L["body"])
+    body_html = "\n    ".join(f"<p>{prose(p)}</p>" for p in L["body"])
     fields = "\n".join(
         f"      <dt>{e(k)}</dt><dd>{field_value(v)}</dd>" for k, v in L["fields"]
     )
