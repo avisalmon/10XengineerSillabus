@@ -363,6 +363,8 @@ approval step.
 
 Deliverable: a running harness, with its source, that completes at least one task end to end.
 
+Materials: [Lecture slides: Under the hood, from tokens to the harness](lessons/lesson-08-slides.html).
+
 ### Lecture 9: The 10X engineer on the exponential slope
 
 The ninth lecture is the last of the four in-depth sessions, and it steps back from the tools to the
