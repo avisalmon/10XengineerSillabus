@@ -291,6 +291,14 @@ pre.code.tiny-plus { font-size: 15px; line-height: 1.5; }
 @media (orientation: portrait) and (max-width: 700px) { .rotate-hint { display: block; position: fixed; top: 14px; left: 0; right: 0; text-align: center; font-family: var(--sans); font-size: 14px; color: var(--muted); } }
 @media print { .slide.current { animation: none; } #prog, .rotate-hint { display: none !important; } .arc { animation: none; stroke-dashoffset: 0; } }
 
+.backlink { position: fixed; left: 18px; top: 12px; z-index: 25; font-family: var(--sans); font-size: 14px; color: var(--accent-mid); background: rgba(255,255,255,0.9); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 14px; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.backlink:hover { background: var(--accent-mid); color: #fff; }
+.title-slide .course a.title-link { color: #cfe3d6; border-bottom: 1px solid #6f9c81; text-decoration: none; }
+.title-slide .course a.title-link:hover { color: #fff; }
+.slide a { color: var(--accent-mid); }
+@media print { .backlink { display: none !important; } }
+@media (orientation: portrait) and (max-width: 700px) { .rotate-hint { top: 52px; } }
+
 </style>
 </head>
 <body>
@@ -301,7 +309,7 @@ pre.code.tiny-plus { font-size: 15px; line-height: 1.5; }
   <p style="max-width:30ch">Follow one sentence through the machine, from the words you type to the word it writes back.</p>
   <svg id="hero-svg" class="hero-svg" width="440" height="430" viewBox="0 0 440 430"></svg>
   <div class="map hero-map" data-at="-1"></div>
-  <div class="course">AI 10X Engineer, Technion</div>
+  <div class="course">AI 10X Engineer, Technion &nbsp;&middot;&nbsp; <a class="title-link" href="lesson-07.html">Lesson page</a> &nbsp;&middot;&nbsp; <a class="title-link" href="../course-details.html">Course syllabus</a></div>
   <aside class="notes">
     <p>Second of the four in-depth sessions. Last week ended with one sentence: a neural network is a pile of weighted sums tuned by gradient descent on a loss. Today that sentence is applied to language, and we see the one new idea, attention, that made it work at scale.</p>
     <p>Plan for 90 minutes: about 10 minutes on the problem and its history, 10 on tokens and vectors, 25 on attention, 10 on the block, 10 on output and training, 15 on consequences for engineering work, 10 for the lab briefing. Every interactive slide runs a real model in the browser, so there is no network dependency in class.</p>
@@ -984,13 +992,13 @@ x = x + mlp(ln2(x))                             <span class="c"># feed-forward, 
     <p>Everything there rests on today: tokens are the unit of cost, the context is all the model can read, and the output is always a probability over next tokens.</p></div>
     <div class="panel"><h3>Lecture 8 builds on</h3><p>Tokens and byte-pair encoding: the unit of cost.</p><p>Sampling: temperature, top-k and top-p.</p><p>The chat template: one long document, continued.</p><p>The context window as a budget, and prompt caching.</p></div>
   </div>
-  <p class="small" style="margin-top:20px">These slides: lessons/lesson-07-slides.html. Lab script: lessons/lesson-07-tinygpt.py.</p>
+  <p class="small" style="margin-top:20px"><a href="lesson-07.html">Lesson 7 page</a>, with the recording, the lab and the materials &nbsp;&middot;&nbsp; <a href="lesson-07-tinygpt.py">Lab script</a> &nbsp;&middot;&nbsp; <a href="../course-details.html">Course syllabus</a> &nbsp;&middot;&nbsp; <a href="lesson-08.html">Next: Lesson 8</a></p>
   <aside class="notes"><p>End with the sentence: a transformer is attention to move information between words, a small network to process it, a running sum to keep it, repeated many times, and trained to predict the next word.</p></aside>
 </section>
 
 <!-- @@SLIDES_END -->
 </div>
-<div id="prog"></div><div class="rotate-hint">Rotate the phone for a larger view</div>
+<a class="backlink" href="lesson-07.html" title="Lesson 7 page in the course syllabus">&lsaquo; Lesson 7 page</a><div id="prog"></div><div class="rotate-hint">Rotate the phone for a larger view</div>
 <div class="navbtns"><button id="nav-prev" aria-label="Previous slide">&lsaquo;</button><button id="nav-next" aria-label="Next slide">&rsaquo;</button></div>
 <style>
 .navbtns { position: fixed; right: 18px; bottom: 34px; display: flex; gap: 8px; z-index: 20; }

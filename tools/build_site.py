@@ -833,6 +833,24 @@ def build_lesson(i, L):
     else:
         materials_html = '    <p class="tbd">TBD</p>'
 
+    slides = [(label, href) for label, href in (materials or []) if href.endswith("-slides.html")]
+    if slides:
+        s_label, s_href = slides[0]
+        s_name = s_label.split(": ", 1)[1] if ": " in s_label else L["title"]
+        presentation = f"""  <section id="presentation">
+    <h2>Presentation</h2>
+    <a class="deck-card" href="{e(s_href)}">
+      <span class="deck-kicker">Lecture slides</span>
+      <span class="deck-title">{e(s_name[0].upper() + s_name[1:])}</span>
+      <span class="deck-open">Open the presentation</span>
+    </a>
+    <p class="deck-note">Runs in the browser, nothing to install. Press N inside the presentation for the speaker notes.</p>
+  </section>
+
+"""
+    else:
+        presentation = ""
+
     prev_link = ""
     next_link = ""
     if i > 0:
@@ -868,7 +886,7 @@ def build_lesson(i, L):
 {site_nav(L["slug"], 1)}
 <main>
 
-  <section id="recording">
+{presentation}  <section id="recording">
     <h2>Lesson recording</h2>
 {recording}
   </section>
