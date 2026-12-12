@@ -19,7 +19,7 @@ COURSE = {
     "institution": "Technion",
     "year": "2027",
     "status": "Draft, under construction",
-    "updated": "2026-08-25",
+    "updated": "2026-12-12",
     "instructors": "Delivered by Avi Salmon and Yuval Vered, Intel Israel",
 }
 
@@ -357,12 +357,44 @@ LESSONS = [
             "rather than described on a slide.",
         ],
         "fields": [
-            ("Goal", "TBD"),
-            ("Topics", "TBD"),
+            ("Goal", "Participants can explain, step by step, how a transformer turns "
+                      "a sequence of tokens into a probability for the next token: "
+                      "embeddings and position, queries, keys and values, scaled dot-"
+                      "product attention with a causal mask, multiple heads, the feed-"
+                      "forward network and the residual stream, and the output scores; "
+                      "they can read the attention formula and the code of a "
+                      "transformer block; and they can derive from the mechanism the "
+                      "practical rules for working with these models: why long context "
+                      "is expensive, why facts belong in the context rather than in the "
+                      "model's memory, and why a fluent answer can still be wrong."),
+            ("Topics", "Language modelling as next-token prediction; why counting "
+                        "n-grams and recurrent networks ran into limits, and what the "
+                        "2017 transformer changed; tokens and token ids; embeddings as "
+                        "learned vectors and meaning as geometry; the dot product as a "
+                        "measure of similarity; position embeddings; attention as a "
+                        "lookup with queries, keys and values; the attention formula "
+                        "worked through with real numbers, including the scaling by the "
+                        "square root of the dimension and the causal mask; attention "
+                        "patterns and multiple heads in a real trained model; the feed-"
+                        "forward network, layer normalisation and the residual stream; "
+                        "stacking blocks and counting parameters; from the last vector "
+                        "to logits and probabilities; generation as a loop; training: "
+                        "free labels, cross-entropy, a real training run from random "
+                        "text to coherent stories; pre-training, instruction tuning and "
+                        "preference training; scale from a classroom model to GPT-3 and "
+                        "the scaling laws; consequences for engineering work: the "
+                        "quadratic cost of context and the KV cache, knowledge in the "
+                        "weights versus knowledge in the context, confident errors "
+                        "outside the training distribution, attention as a limited "
+                        "budget and the sensitivity of the output to phrasing."),
             ("Hands-on", "Train a small transformer on the TinyStories dataset, taking it from raw "
                          "data through tokenization and training to generated text."),
             ("Deliverable", "A trained model, the code that produced it, and a sample of its "
                             "output."),
+        ],
+        "materials": [
+            ("Lecture slides: follow one sentence through the machine", "lesson-07-slides.html"),
+            ("TinyStories training script", "lesson-07-tinygpt.py"),
         ],
     },
     {
