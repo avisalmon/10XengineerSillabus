@@ -948,8 +948,17 @@ x = x + mlp(ln2(x))                             <span class="c"># feed-forward, 
 
 <!-- @@SLIDES_END -->
 </div>
+<div class="navbtns"><button id="nav-prev" aria-label="Previous slide">&lsaquo;</button><button id="nav-next" aria-label="Next slide">&rsaquo;</button></div>
+<style>
+.navbtns { position: fixed; right: 18px; bottom: 34px; display: flex; gap: 8px; z-index: 20; }
+.navbtns button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #c9cfcb; background: rgba(255,255,255,0.92); color: #1d6644; font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12); padding: 0 0 4px; }
+.navbtns button:hover { background: #1d6644; color: #fff; }
+body.notes-on .navbtns { bottom: calc(34vh + 34px); }
+@media print { .navbtns { display: none !important; } }
+@media (max-width: 700px) { .help { display: none; } }
+</style>
 <div class="counter"><span id="cur">1</span> / <span id="total">1</span></div>
-<div class="help">arrows or space: next and previous, N: speaker notes, F: fullscreen, P: print</div>
+<div class="help">arrows, space, swipe or the buttons: next and previous, N: speaker notes, F: fullscreen, P: print</div>
 <div id="notes"><h4>Speaker notes</h4><div id="notes-body"></div></div>
 
 <script>
@@ -1587,6 +1596,11 @@ buildMaps(); qkvDiagram(); mlpDiagram(); resDiagram(); blockDiagram(); maskGrid(
   });
   window.addEventListener("hashchange", function () { const n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== idx) show(n - 1); });
   window.addEventListener("beforeprint", function () { slides.forEach(s => { if (s.dataset.demo && demos[s.dataset.demo] && !started.has(s.dataset.demo)) { started.add(s.dataset.demo); demos[s.dataset.demo].init(s); } }); });
+  document.getElementById("nav-prev").onclick = function () { show(idx - 1); };
+  document.getElementById("nav-next").onclick = function () { show(idx + 1); };
+  let tx = null, ty = null;
+  stage.addEventListener("touchstart", function (e) { const t = e.target.tagName; if (/^(INPUT|SELECT|TEXTAREA|BUTTON|CANVAS)$/.test(t) || e.target.closest("svg")) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", function (e) { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1)); tx = null; }, { passive: true });
   fit();
   const n0 = parseInt(location.hash.slice(1), 10);
   show(n0 ? n0 - 1 : 0);
