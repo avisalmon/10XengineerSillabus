@@ -616,3 +616,12 @@ footer {
   .masthead { background: #fff; color: #000; border-bottom: 2px solid #000; }
   .masthead h1, .masthead .sub, .masthead .kicker, .masthead .meta { color: #000; }
 }
+
+/* presentation card on lesson pages */
+.deck-card { display: block; background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px; padding: 26px 30px 24px; border: 0; max-width: 760px; transition: background .2s; }
+.deck-card:hover { background: var(--accent-mid); }
+.deck-card .deck-kicker { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8fb9a1; font-weight: 700; }
+.deck-card .deck-title { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.2; margin: 8px 0 18px; }
+.deck-card .deck-open { display: inline-block; font-size: 16px; font-weight: 600; border: 1px solid #8fb9a1; border-radius: 999px; padding: 8px 20px; }
+.deck-card:hover .deck-open { background: #fff; color: var(--accent); border-color: #fff; }
+.deck-note { font-size: 15px; color: var(--muted, #6a7075); margin-top: 10px; }
