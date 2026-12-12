@@ -270,14 +270,36 @@ pre.code.tiny-plus { font-size: 15px; line-height: 1.5; }
 .slide p.readout { font-size: 16px; line-height: 1.45; }
 .title-slide .hero-map { bottom: 120px; }
 
+/* ---------- visual pass ---------- */
+.slide.current { animation: slidefade .32s ease; }
+@keyframes slidefade { from { opacity: 0; } to { opacity: 1; } }
+#prog { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent-mid); transition: width .3s; z-index: 30; }
+.arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawarc .6s ease forwards; }
+@keyframes drawarc { to { stroke-dashoffset: 0; } }
+.pop { animation: pop .45s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.title-slide .hero-svg { position: absolute; right: 60px; top: 60px; }
+.title-slide h1 { max-width: 15ch; }
+.section-slide .bignum { position: absolute; right: 64px; top: 10px; font-family: var(--sans); font-weight: 700; font-size: 300px; line-height: 1; color: rgba(29,102,68,0.09); letter-spacing: -0.04em; }
+.xr-panel { min-height: 128px; margin-top: 12px; }
+.xr-panel p { font-size: 17px; line-height: 1.45; margin: 0; }
+.xr-bars .lab { width: 70px; font-size: 17px; }
+.xr-bars .bar { height: 22px; }
+.xr-bars .row { margin-bottom: 5px; cursor: default; }
+.xr-bars .val { font-size: 14px; }
+.rotate-hint { display: none; }
+@media (orientation: portrait) and (max-width: 700px) { .rotate-hint { display: block; position: fixed; top: 14px; left: 0; right: 0; text-align: center; font-family: var(--sans); font-size: 14px; color: var(--muted); } }
+@media print { .slide.current { animation: none; } #prog, .rotate-hint { display: none !important; } .arc { animation: none; stroke-dashoffset: 0; } }
+
 </style>
 </head>
 <body>
 <div id="stage">
-<section class="slide title-slide">
+<section class="slide title-slide" data-demo="hero">
   <p class="kicker">Lesson 7</p>
   <h1 style="max-width:16ch">AI theory 2: large language models and transformers</h1>
   <p style="max-width:30ch">Follow one sentence through the machine, from the words you type to the word it writes back.</p>
+  <svg id="hero-svg" class="hero-svg" width="440" height="430" viewBox="0 0 440 430"></svg>
   <div class="map hero-map" data-at="-1"></div>
   <div class="course">AI 10X Engineer, Technion</div>
   <aside class="notes">
@@ -518,8 +540,8 @@ pre.code.tiny-plus { font-size: 15px; line-height: 1.5; }
 <section class="slide">
   <p class="kicker">The intuition</p>
   <h1>To understand "it", look back for what it refers to</h1>
-  <p class="sent">the dog was <span class="hl-b">tired</span> , so <span class="hl-a">it</span> ___</p>
-  <div class="cols" style="margin-top:24px">
+  <svg id="intu-svg" width="1136" height="150" viewBox="0 0 1136 150"></svg>
+  <div class="cols" style="margin-top:14px">
     <div class="panel"><h3>What you do as a reader</h3><p>At "it", you look back for a thing that can be "it": the dog. You also look back for why something happens next: it was tired.</p></div>
     <div class="panel"><h3>What attention does</h3><p>Each word sends out a question. Each earlier word offers a label. Where question and label match, the earlier word's content is copied forward.</p></div>
     <div class="panel"><h3>What it replaces</h3><p>No memory that must survive. The dog is one step away from "it", however long the text in between.</p></div>
@@ -754,6 +776,26 @@ x = x + feed_forward(layer_norm(x))</pre>
   <aside class="notes"><p>Each step runs the whole model on the whole text so far, exactly as in the diagram, and then appends one word. Try a prompt the model has never seen, such as "once upon a time , there was a little girl . the girl liked to". Its stories never contain "the girl", and it drifts into a story about a dog. We return to that on the slide about confident mistakes.</p></aside>
 </section>
 
+<section class="slide" data-demo="xray">
+  <p class="kicker">Everything so far, in one picture</p>
+  <h1 class="small">X-ray of one prediction</h1>
+  <div class="cols" style="gap:24px">
+    <div style="flex:0 0 800px"><svg id="xr-svg" class="fig" width="800" height="470"></svg></div>
+    <div>
+      <div class="controls" style="margin-top:0"><button class="btn" id="xr-prev">Back</button><button class="btn primary" id="xr-next">Next stage</button><button class="btn" id="xr-play">Play</button></div>
+      <div class="controls" id="xr-words"></div>
+      <div class="panel xr-panel"><h3 id="xr-h"></h3><p id="xr-cap"></p></div>
+      <p class="small" style="margin:12px 0 6px">If the model had to answer at this point:</p>
+      <div class="bars-big xr-bars" id="xr-bars"></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This slide runs the real model on a seven-word sentence and shows every stage. Each strip is the actual vector at that word (16 of its 64 numbers). Each line is a real attention weight; the colour is the head, the thickness is the weight. The bars on the right decode the vector at "it" at each stage, as if the model had to answer immediately.</p>
+    <p>Step through it slowly. After the embedding, the vector at "it" only says "it". After attention in block 1 it still says "it", but two heads have fetched "tired" with about 95 percent of their weight. Then the feed-forward network turns "it, plus tired" into "went" or "took": the answer appears in that one step. Block 2 refines the balance between the two.</p>
+    <p>Then switch the feeling to hungry. The lines are almost the same, the fetched content is different, and the answer becomes "had", "ate" or "asked". This is the whole lecture in one picture: attention moves information, the feed-forward network uses it.</p>
+  </aside>
+</section>
+
 <section class="slide section-slide">
   <p class="kicker">Part 6</p>
   <h1>Training</h1>
@@ -912,7 +954,7 @@ att = att.softmax(dim=-1)                       <span class="c"># rows become we
 y = (att @ v).transpose(1, 2).reshape(B, T, d)  <span class="c"># weighted sum of values</span>
 x = x + proj(y)                                 <span class="c"># write to residual stream</span>
 x = x + mlp(ln2(x))                             <span class="c"># feed-forward, same pattern</span></pre>
-  <div class="cols" style="margin-top:22px"><div><p>This is the block of the classroom model, line for line. Each line maps to a slide from today.</p></div><div><p>The full training script for the lab is <code>lessons/lesson-07-tinygpt.py</code>, about 200 lines, and runs on a laptop.</p></div>
+  <div class="cols" style="margin-top:22px"><div><p>This is the block of the classroom model, line for line. Each line maps to a slide from today.</p></div><div><p>The full training script for the lab is <code>lessons/lesson-07-tinygpt.py</code>, about 250 lines, and runs on a laptop.</p></div>
   </div>
   <aside class="notes"><p>Walk through the code with the slide numbers: projections (Q, K, V slide), heads (multi-head slide), scores and scaling, the mask, softmax, the weighted sum, and the residual additions. There is nothing else in a transformer block.</p></aside>
 </section>
@@ -948,6 +990,7 @@ x = x + mlp(ln2(x))                             <span class="c"># feed-forward, 
 
 <!-- @@SLIDES_END -->
 </div>
+<div id="prog"></div><div class="rotate-hint">Rotate the phone for a larger view</div>
 <div class="navbtns"><button id="nav-prev" aria-label="Previous slide">&lsaquo;</button><button id="nav-next" aria-label="Next slide">&rsaquo;</button></div>
 <style>
 .navbtns { position: fixed; right: 18px; bottom: 34px; display: flex; gap: 8px; z-index: 20; }
@@ -984,6 +1027,7 @@ function TinyGPT(meta) {
   function forward(ids) {
     ids = ids.slice(-T); const n = ids.length, att = [];
     let xs = ids.map((t, p) => { const x = new Float32Array(D); for (let i = 0; i < D; i++) x[i] = W["tok.weight"][t * D + i] + W["pos.weight"][p * D + i]; return x; });
+    const stream = [xs.map(x => x.slice())], trace = [xs[n - 1].slice()];
     for (let l = 0; l < L; l++) {
       const P = "blocks." + l + ".";
       const qkv = xs.map(x => lin(ln(x, W[P + "ln1.weight"], W[P + "ln1.bias"]), W[P + "qkv.weight"], W[P + "qkv.bias"], 3 * D));
@@ -1001,14 +1045,17 @@ function TinyGPT(meta) {
       }
       att.push(la);
       xs = xs.map((x, i) => { const p = lin(ys[i], W[P + "proj.weight"], W[P + "proj.bias"], D); const r = new Float32Array(D); for (let k = 0; k < D; k++) r[k] = x[k] + p[k]; return r; });
+      trace.push(xs[n - 1].slice());
       xs = xs.map(x => { const f = lin(ln(x, W[P + "ln2.weight"], W[P + "ln2.bias"]), W[P + "fc.weight"], W[P + "fc.bias"], 4 * D).map(gelu); const o = lin(f, W[P + "out.weight"], W[P + "out.bias"], D); const r = new Float32Array(D); for (let k = 0; k < D; k++) r[k] = x[k] + o[k]; return r; });
+      trace.push(xs[n - 1].slice()); stream.push(xs);
     }
     const last = ln(xs[n - 1], W["lnf.weight"], W["lnf.bias"]), logits = lin(last, W["tok.weight"], null, V);
-    return { logits, att, hidden: xs };
+    return { logits, att, hidden: xs, stream, trace };
   }
   function softmax(lg, temp) { temp = temp || 1; let mx = -1e9; for (const v of lg) mx = Math.max(mx, v / temp); const e = Array.from(lg, v => Math.exp(v / temp - mx)); const z = e.reduce((a, b) => a + b, 0); return e.map(v => v / z); }
   function top(probs, k) { return probs.map((p, i) => [vocab[i], p]).sort((a, b) => b[1] - a[1]).slice(0, k); }
-  return { V, T, D, H, L, vocab, stoi, W, encode, forward, softmax, top, embed: t => W["tok.weight"].subarray(t * D, t * D + D) };
+  function lens(v) { return softmax(lin(ln(v, W["lnf.weight"], W["lnf.bias"]), W["tok.weight"], null, V)); }
+  return { V, T, D, H, L, vocab, stoi, W, encode, forward, softmax, top, lens, embed: t => W["tok.weight"].subarray(t * D, t * D + D) };
 }
 if (typeof module !== "undefined") module.exports = TinyGPT;
 
@@ -1339,8 +1386,13 @@ registerDemo("live", { init() {
   function load(i) { const p = PRESETS[i]; $("lv-layer").value = p[2]; $("lv-head").selectedIndex = p[3]; words = p[1].split(" "); ids = M.encode(p[1]); R = M.forward(ids); focus = ids.length - 1; draw(); }
   function draw() {
     svg.innerHTML = ""; const l = +$("lv-layer").value, h = $("lv-head").selectedIndex, row = R.att[l][h][focus];
-    let x = 10, y = 24; const lh = 70, pos = [];
+    let x = 10, y = 46; const lh = 76, pos = [];
     words.forEach((w, i) => { const tw = w.length * 11 + 18; if (x + tw > 1126) { x = 10; y += lh; } pos.push([x, y, tw]); x += tw + 6; });
+    const fp = pos[focus];
+    words.forEach((w, i) => { if (i >= focus || row[i] < 0.03) return; const p = pos[i], a = row[i], x1 = fp[0] + fp[2] / 2, x2 = p[0] + p[2] / 2; let dd;
+      if (p[1] === fp[1]) { const hg = Math.min(40, 14 + Math.abs(x1 - x2) / 10); dd = `M${x1} ${fp[1]} Q ${(x1 + x2) / 2} ${fp[1] - hg * 2} ${x2} ${p[1]}`; }
+      else dd = `M${x1} ${fp[1]} C ${x1} ${fp[1] - 34}, ${x2} ${p[1] + 80}, ${x2} ${p[1] + 34}`;
+      svgEl("path", { d: dd, pathLength: 1, class: "arc", stroke: C.warm, "stroke-width": 1.5 + 8 * a, fill: "none", opacity: 0.3 + 0.6 * a, "stroke-linecap": "round" }, svg); });
     words.forEach((w, i) => {
       const [x, y, tw] = pos[i], a = i <= focus ? row[i] : 0, isF = i === focus;
       const g = svgEl("g", { style: "cursor:pointer" }, svg);
@@ -1546,7 +1598,83 @@ registerDemo("ood", { init() {
   run(0);
 } });
 
-buildMaps(); qkvDiagram(); mlpDiagram(); resDiagram(); blockDiagram(); maskGrid();
+
+/* ---------- title: attention lines over the sentence ---------- */
+const XS = "the dog was tired , so it";
+registerDemo("hero", { init() {
+  const M = model(), svg = $("hero-svg"), w = XS.split(" "), n = w.length, R = M.forward(M.encode(XS));
+  const Wt = w.map((_, i) => w.map((_, j) => { if (j > i) return 0; let s = 0; for (let l = 0; l < 2; l++) for (let h = 0; h < 4; h++) s = Math.max(s, R.att[l][h][i][j]); return s; }));
+  const y = i => 44 + i * 57, g = svgEl("g", {}, svg); let f = n - 1;
+  const L = [], Rt = [];
+  w.forEach((t, i) => { [[150, "end", L], [290, "start", Rt]].forEach(([x, anc, arr]) => { const e = svgEl("text", { x, y: y(i) + 7, "text-anchor": anc, "font-size": 24, "font-family": "Consolas, monospace", fill: "#8fb9a1" }, svg); e.textContent = t; arr.push(e); }); });
+  const cap = svgEl("text", { x: 220, y: 424, "text-anchor": "middle", "font-size": 14, fill: "#8fb9a1", "font-family": "sans-serif" }, svg); cap.textContent = "real attention weights from the model in these slides";
+  this.tick = () => {
+    g.innerHTML = ""; L.forEach(e => e.setAttribute("fill", "#8fb9a1")); Rt.forEach((e, i) => e.setAttribute("fill", i === f ? "#fff" : "#8fb9a1"));
+    const mx = Math.max(...Wt[f]);
+    Wt[f].forEach((a, j) => { if (j > f || a < 0.08) return; const k = a / mx; svgEl("path", { d: `M282 ${y(f)} C 220 ${y(f)}, 220 ${y(j)}, 158 ${y(j)}`, pathLength: 1, class: "arc", stroke: k > 0.8 ? "#f0a36b" : "#9fd3b4", "stroke-width": 1 + 6 * k, opacity: 0.35 + 0.65 * k, fill: "none", "stroke-linecap": "round" }, g); if (k > 0.8) L[j].setAttribute("fill", "#f0a36b"); });
+    f = f >= n - 1 ? 1 : f + 1;
+  };
+}, show() { this.tick(); this.timer = setInterval(this.tick, 1500); }, hide() { clearInterval(this.timer); } });
+
+/* ---------- intuition sentence ---------- */
+function intuDiagram() {
+  const s = $("intu-svg"); if (!s) return;
+  s.innerHTML = '<defs><marker id="ia" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4541e"/></marker><marker id="ib" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f5f9e"/></marker></defs>';
+  const w = "the dog was tired , so it ___".split(" "), cw = 20.4; let x = 4; const c = {};
+  w.forEach(t => { const col = t === "it" ? C.warm : t === "dog" ? C.warm : t === "tired" ? C.blue : C.ink; const e = svgEl("text", { x, y: 132, "font-size": 34, "font-family": "Consolas, monospace", fill: col }, s); e.textContent = t; c[t] = x + t.length * cw / 2; x += (t.length + 1) * cw; });
+  [["dog", C.warm, "ia", -50, "who is \"it\"?"], ["tired", C.blue, "ib", 30, "why does something happen next?"]].forEach(([t, col, mk, cy, lab]) => {
+    svgEl("path", { d: `M${c.it} 100 Q ${(c.it + c[t]) / 2} ${cy} ${c[t]} 100`, stroke: col, "stroke-width": 2.5, fill: "none", "marker-end": `url(#${mk})` }, s);
+    const e = svgEl("text", { x: (c.it + c[t]) / 2, y: (100 + cy) / 2 - 8, "text-anchor": "middle", "font-size": 16, fill: col, "font-family": "sans-serif" }, s); e.textContent = lab; });
+}
+
+/* ---------- x-ray of one prediction ---------- */
+registerDemo("xray", { init() {
+  const M = model(), svg = $("xr-svg"), HC = [C.warm, C.blue, C.purple, C.teal];
+  let feel = "tired", stage = 0, timer = null, words, R, n;
+  const X0 = 110, CW = 96, cx = i => X0 + CW * (i + 0.5), YT = 428, Y = [352, 220, 88], SH = 22;
+  const caps = [["Tokens", "The text is a row of token numbers. The model knows nothing about them yet."],
+    ["Embedding + position", "Each token becomes a vector of 64 numbers (16 shown). Asked now, the vector at \"it\" can only say \"it\"."],
+    ["Block 1: attention", "Every word looks back. Follow the thick line from \"it\": it goes to the feeling word. The guess has barely moved, but the information has arrived."],
+    ["Block 1: feed-forward", "Each word processes what it gathered and adds the result to its vector. Here the answer appears."],
+    ["Block 2: attention", "A second round of looking back, over vectors that already carry context."],
+    ["Block 2: feed-forward", "The final adjustment to the vector at \"it\"."],
+    ["Scores", "The last vector is compared with every word in the vocabulary. The top bar is the model's next word."]];
+  function load() { words = XS.replace("tired", feel).split(" "); R = M.forward(M.encode(words.join(" "))); n = words.length; }
+  function strips(k, fresh) { const g = svgEl("g", fresh ? { class: "pop" } : {}, svg); R.stream[k].forEach((v, i) => { const cwid = (CW - 16) / 16, x = cx(i) - (CW - 16) / 2; for (let c = 0; c < 16; c++) svgEl("rect", { x: x + c * cwid, y: Y[k], width: cwid + 0.4, height: SH, fill: divColor(v[c], k ? 1.1 : 0.6) }, g); svgEl("rect", { x, y: Y[k], width: CW - 16, height: SH, fill: "none", stroke: i === n - 1 ? C.ink : C.rule, "stroke-width": i === n - 1 ? 1.5 : 1 }, g); }); }
+  function lines(l, fresh) { const g = svgEl("g", {}, svg), y1 = Y[l] - 3, y2 = Y[l + 1] + SH + 3;
+    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let a = 0, hh = 0; for (let h = 0; h < 4; h++) if (R.att[l][h][i][j] > a) { a = R.att[l][h][i][j]; hh = h; }
+      const last = i === n - 1; if (a < (last ? 0.12 : 0.3)) continue;
+      svgEl("path", Object.assign({ d: `M${cx(j)} ${y1} C ${cx(j)} ${y1 - 50}, ${cx(i)} ${y2 + 50}, ${cx(i)} ${y2}`, stroke: last ? HC[hh] : C.faint, "stroke-width": last ? 1 + 6 * a : 1, opacity: last ? 0.35 + 0.65 * a : 0.3, fill: "none", "stroke-linecap": "round" }, fresh ? { pathLength: 1, class: "arc" } : {}), g);
+      if (last && a > 0.5) { const t = svgEl("text", { x: cx(j) + 8, y: y1 - 8, "font-size": 13, fill: HC[hh] }, g); t.textContent = pct(a); } } }
+  function draw() {
+    svg.innerHTML = ""; const lab = (y, t) => { const e = svgEl("text", { x: 8, y, "font-size": 13, fill: C.muted }, svg); e.textContent = t; };
+    words.forEach((w, i) => { const hl = i === n - 1 || w === feel; svgEl("rect", { x: cx(i) - 40, y: YT - 22, width: 80, height: 32, rx: 4, fill: i === n - 1 ? C.warmSoft : "#fff", stroke: hl ? C.warm : C.rule }, svg); const e = svgEl("text", { x: cx(i), y: YT, "text-anchor": "middle", "font-size": 18, "font-family": "Consolas, monospace", fill: hl ? C.warm : C.ink }, svg); e.textContent = w;
+      if (stage === 0) { const t = svgEl("text", { x: cx(i), y: YT - 32, "text-anchor": "middle", "font-size": 14, fill: C.warm, class: "pop" }, svg); t.textContent = M.stoi[w]; } });
+    lab(YT, "tokens");
+    if (stage >= 1) { strips(0, stage === 1); lab(Y[0] + 16, "embedding"); }
+    if (stage >= 2) { lines(0, stage === 2); lab((Y[0] + Y[1]) / 2 + 16, "attention 1"); }
+    if (stage >= 3) { strips(1, stage === 3); lab(Y[1] + 16, "after block 1"); }
+    if (stage >= 4) { lines(1, stage === 4); lab((Y[1] + Y[2]) / 2 + 16, "attention 2"); }
+    if (stage >= 5) { strips(2, stage === 5); lab(Y[2] + 16, "after block 2"); }
+    if (stage >= 6) { const top = M.top(M.lens(R.trace[4]), 1)[0][0]; svgEl("path", { d: `M${cx(n - 1)} ${Y[2] - 4} L ${cx(n - 1)} 44`, stroke: C.warm, "stroke-width": 2.5, pathLength: 1, class: "arc" }, svg); const e = svgEl("text", { x: cx(n - 1), y: 30, "text-anchor": "middle", "font-size": 24, "font-family": "Consolas, monospace", fill: C.warm, class: "pop" }, svg); e.textContent = top; lab(30, "scores, softmax"); }
+    if (stage >= 2 && stage < 6) { let lx = X0; ["head 1", "head 2", "head 3", "head 4"].forEach((t, h) => { svgEl("line", { x1: lx, y1: 14, x2: lx + 22, y2: 14, stroke: HC[h], "stroke-width": 4 }, svg); const e = svgEl("text", { x: lx + 28, y: 18, "font-size": 12, fill: C.muted }, svg); e.textContent = t; lx += 84; }); }
+    $("xr-h").textContent = (stage + 1) + " of 7. " + caps[stage][0]; $("xr-cap").textContent = caps[stage][1];
+    const ti = [-1, 0, 1, 2, 3, 4, 4][stage];
+    $("xr-bars").innerHTML = ti < 0 ? '<p class="small">Nothing yet: only token numbers.</p>' : M.top(M.lens(R.trace[ti]), 5).map(([w, p]) => '<div class="row"><span class="lab">' + (w === "<eos>" ? "end" : w) + '</span><span class="bar" style="width:' + Math.max(2, p * 130) + 'px"></span><span class="val">' + pct(p) + "</span></div>").join("");
+    $("xr-words").querySelectorAll("button").forEach(b => b.classList.toggle("primary", b.dataset.w === feel));
+  }
+  function stop() { if (timer) clearInterval(timer); timer = null; $("xr-play").textContent = "Play"; }
+  $("xr-words").innerHTML = '<span class="small">the dog was</span>' + ["tired", "hungry"].map(w => '<button class="btn" data-w="' + w + '">' + w + "</button>").join("");
+  $("xr-words").querySelectorAll("button").forEach(b => b.onclick = () => { feel = b.dataset.w; load(); draw(); });
+  $("xr-next").onclick = () => { stop(); stage = Math.min(6, stage + 1); draw(); };
+  $("xr-prev").onclick = () => { stop(); stage = Math.max(0, stage - 1); draw(); };
+  $("xr-play").onclick = () => { if (timer) return stop(); stage = 0; draw(); $("xr-play").textContent = "Pause"; timer = setInterval(() => { if (stage >= 6) return stop(); stage++; draw(); }, 2200); };
+  this.stop = stop; load(); draw();
+}, hide() { if (this.stop) this.stop(); } });
+
+function bigNums() { document.querySelectorAll(".section-slide").forEach(s => { const m = (s.querySelector(".kicker").textContent.match(/\d+/) || [])[0]; if (m) { const d = document.createElement("div"); d.className = "bignum"; d.textContent = m; s.insertBefore(d, s.firstChild); } }); }
+
+intuDiagram(); bigNums(); buildMaps(); qkvDiagram(); mlpDiagram(); resDiagram(); blockDiagram(); maskGrid();
 
 </script>
 <script>
@@ -1570,6 +1698,7 @@ buildMaps(); qkvDiagram(); mlpDiagram(); resDiagram(); blockDiagram(); maskGrid(
     active = null;
     slides.forEach((sl, j) => sl.classList.toggle("current", j === i));
     idx = i;
+    document.getElementById("prog").style.width = ((i + 1) / slides.length * 100) + "%";
     document.getElementById("cur").textContent = i + 1;
     location.hash = "#" + (i + 1);
     const notes = slides[i].querySelector(".notes");
