@@ -33,6 +33,12 @@ The FPGA is a deliberate constraint. The DE10-Lite has a modest number of hardwa
 small amount of on-chip memory and a single 16-bit SDRAM interface. These limits are close to the
 limits that shape commercial accelerators, only smaller, and they force the same design decisions.
 
+The semester ends with a competition. The lecturer publishes a fixed TinyStories transformer, with
+its size, number format, weights and test prompts fully specified, together with the lecturer's own
+reference implementation on the same board. Each team implements the same model on its accelerator
+and tries to beat the reference in measured performance, while producing exactly the specified
+output.
+
 | Field | Value |
 |---|---|
 | Course name | AI accelerator architecture |
@@ -71,7 +77,7 @@ By the end of this course, participants will be able to:
 6. Explain how GPUs and dedicated accelerators organize compute and memory, and how work is
    distributed across many processing elements and many chips.
 7. Identify the bottleneck of a running accelerator, propose an architectural change, and show its
-   effect with measured numbers.
+   effect with measured numbers, under a fixed specification and against a measured reference.
 
 ---
 
@@ -99,12 +105,13 @@ the analytical tools: workload characterization, the roofline model and quantiza
 against Python reference models. Weeks 5 to 8 build the compute core and its memory system, and end
 with a quantized CNN running on the board. Weeks 9 to 11 add host control and the units a
 transformer needs, and end with TinyStories text generation on the board. Week 12 widens the view to
-GPUs, commercial accelerators and distribution across many devices. Week 13 is given to final
-project presentations.
+GPUs, commercial accelerators and distribution across many devices, and opens the final competition.
+Week 13 is the competition itself.
 
 Each week has a lecture followed by a lab session on the board. Work is done in teams of two. There
-are two project milestones, the CNN at week 8 and TinyStories at week 11, and a final project in
-which each team improves its accelerator against a bottleneck it has measured.
+are two project milestones, the CNN at week 8 and TinyStories at week 11, followed by the final
+competition, in which every team implements the same specified transformer and competes against the
+lecturer's reference implementation.
 
 ---
 
@@ -123,8 +130,8 @@ which each team improves its accelerator against a bottleneck it has measured.
 | 9 | The host and the accelerator | Soft-core controller and command stream | TBD | TBD | L8 |
 | 10 | The transformer in hardware | Matrix-vector unit, softmax, normalization, KV cache | TBD | TBD | L9 |
 | 11 | TinyStories end to end | Text generation on the board, tokens per second | TBD | TBD | Milestone 2 |
-| 12 | GPUs, commercial accelerators and scale-out | Final project definition and performance model | TBD | TBD | Project proposal |
-| 13 | Final project presentations | Live demonstrations | TBD | TBD | Final project |
+| 12 | GPUs, commercial accelerators and scale-out | Competition specification published, performance model | TBD | TBD | Competition plan |
+| 13 | The final competition | Measured runs on the board, presentations | TBD | TBD | Competition entry |
 
 ---
 
@@ -366,21 +373,32 @@ Goal: relate the course accelerator to the architectures used in practice.
 Topics: GPU architecture, SIMT, tensor cores, systolic accelerators in industry, high-bandwidth
 memory, sparsity, data, tensor and pipeline parallelism, interconnect.
 
-Hands-on: each team defines its final project, a change to its accelerator aimed at a bottleneck it
-measured, together with a performance model that predicts the gain.
+Hands-on: the competition specification is published at the end of this session. It fixes a
+TinyStories transformer exactly: number of layers, model width, number of heads, context length,
+vocabulary, number format, the quantized weights, and the set of test prompts. It also fixes the
+rules: the DE10-Lite board as supplied, its clock sources, the host interface, and the requirement
+that every generated token match the reference output exactly. The lecturer's reference
+implementation and its measured tokens per second are published with it. Each team analyzes the
+specified model on its own roofline and writes a plan stating which bottleneck it will attack and
+what gain it expects.
 
-Deliverable: the final project proposal.
+Deliverable: the competition plan, with a performance model of the team's intended design.
 
-### Lecture 13: Final project presentations
+### Lecture 13: The final competition
 
-Each team presents its final project and demonstrates it running on the board. The presentation
-shows the bottleneck the team chose, the architectural change it made, the gain it predicted and the
-gain it measured. Where prediction and measurement differ, the team explains why. Teams should
-expect questions about their own design from the room and from the staff.
+Each team runs its implementation of the specified transformer on the board in front of the class.
+The staff measure performance on the published test prompts under identical conditions, and every
+output is checked token by token against the reference; an entry that produces a different output
+is not ranked. The primary measure is generation speed in tokens per second. Teams that beat the
+lecturer's reference implementation are recognized, and all entries are ranked.
 
-Format: live presentation and demonstration on the board.
+Each team then presents its design: the bottleneck it chose, the architectural changes it made, the
+gain it predicted and the gain it measured, and where the two differ, why. Teams should expect
+questions about their own design from the room and from the staff.
 
-Deliverable: the final project, its repository and the presentation.
+Format: measured competition runs on the board, followed by team presentations.
+
+Deliverable: the competition entry, its repository and the presentation.
 
 ---
 
@@ -401,7 +419,7 @@ in the course is checked against a Python reference model before it is measured 
 | L1 to L9 | Weekly labs | Team lab | 25% | Weekly |
 | M1 | CNN on the board | Milestone | 20% | Week 8 |
 | M2 | TinyStories on the board | Milestone | 20% | Week 11 |
-| P | Final project: proposal, implementation and presentation | Team project | 35% | Week 13 |
+| C | Final competition: plan, implementation and presentation | Team competition | 35% | Week 13 |
 
 ---
 
@@ -412,7 +430,7 @@ in the course is checked against a Python reference model before it is measured 
 | Weekly labs | 25% |
 | Milestone 1, CNN on the board | 20% |
 | Milestone 2, TinyStories on the board | 20% |
-| Final project | 35% |
+| Final competition: correctness, measured performance and presentation | 35% |
 | Total | 100% |
 
 ---
