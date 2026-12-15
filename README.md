@@ -8,6 +8,7 @@ academic year 2027.
 | Path | Purpose |
 |---|---|
 | `SYLLABUS.md` | Source of truth for the course content |
+| `ai-accelerators/SYLLABUS.md` | Second course: AI accelerator architecture, syllabus draft |
 | `index.html` | Course home page: overview and lesson list |
 | `course-details.html` | Requirements, schedule, grading and policies |
 | `lessons/` | One page per lesson, with a slot for the lesson recording |
